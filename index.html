@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super UAM - Filipino 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700;800&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dturq': '#008B8B',       
+                        'dturq-dark': '#006B6B',  
+                        'comic-yellow': '#FFDE59',
+                        'comic-red': '#FF5757',
+                        'comic-black': '#1A1A1A',
+                    },
+                    fontFamily: {
+                        'comic-title': ['Bangers', 'cursive'],
+                        'comic-hero': ['Luckiest Guy', 'cursive'],
+                        'comic-body': ['Comic Neue', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            cursor: url('https://cur.cursors-4u.net/others/oth-9/oth813.cur'), auto;
+        }
+
+        body {
+            background-color: #008B8B;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 2px, transparent 0);
+            background-size: 30px 30px;
+            overflow-x: hidden;
+        }
+
+        /* Decorative Comic Stickers */
+        .sticker {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            font-family: 'Luckiest Guy', cursive;
+            opacity: 0.2;
+            filter: drop-shadow(4px 4px 0px #1A1A1A);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .comic-panel {
+            background: white;
+            border: 5px solid #1A1A1A;
+            box-shadow: 12px 12px 0px 0px #1A1A1A;
+            position: relative;
+            z-index: 10;
+        }
+
+        .action-button {
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid #1A1A1A;
+            box-shadow: 6px 6px 0px #1A1A1A;
+            position: relative;
+        }
+
+        .action-button:hover {
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 10px 10px 0px #1A1A1A;
+            z-index: 20;
+        }
+
+        .action-button:active {
+            transform: scale(0.95);
+            box-shadow: 2px 2px 0px #1A1A1A;
+        }
+
+        .action-button.active {
+            background-color: #FFDE59 !important;
+            color: #1A1A1A !important;
+            border-color: #FF5757;
+        }
+
+        /* Speech Bubble Effect */
+        .bubble-tip {
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            background: #FF5757;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            border: 2px solid #1A1A1A;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .action-button:hover .bubble-tip {
+            opacity: 1;
+        }
+
+        .paper-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/notebook.png");
+        }
+
+        .halftone {
+            position: relative;
+        }
+        .halftone::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(#000 10%, transparent 11%);
+            background-size: 3px 3px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-comic-body p-4 md:p-8">
+
+    <!-- BG Stickers -->
+    <div class="sticker text-8xl top-10 left-10">POW!</div>
+    <div class="sticker text-9xl bottom-20 right-10" style="animation-delay: -2s;">BAM!</div>
+    <div class="sticker text-7xl top-1/2 left-1/4" style="animation-delay: -4s;">WOW!</div>
+
+    <div class="max-w-7xl mx-auto flex flex-col gap-8">
+        
+        <!-- Header -->
+        <header class="comic-panel p-6 bg-comic-yellow flex flex-col md:flex-row items-center justify-between gap-6 transform -rotate-1">
+            <div class="flex items-center gap-6">
+                <div class="relative">
+                    <div class="w-24 h-24 bg-white border-4 border-comic-black rounded-full flex items-center justify-center overflow-hidden halftone">
+                        <i class="fa-solid fa-mask text-4xl text-dturq"></i>
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 bg-comic-red text-white text-xs px-2 py-1 border-2 border-comic-black font-hero rotate-12">HERO-1</div>
+                </div>
+                <div>
+                    <h1 class="text-5xl md:text-6xl font-comic-hero tracking-tighter text-comic-black">UNIT ASSESSMENT</h1>
+                    <p class="text-xl font-comic-title text-dturq-dark bg-white inline-block px-4 py-1 border-2 border-comic-black">TERMINO 3: MATRIX NG MGA GAWAIN</p>
+                </div>
+            </div>
+            
+            <div class="hidden sm:block">
+                <div class="bg-white p-3 border-4 border-comic-black shadow-[4px_4px_0_#1A1A1A] text-center">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Current Mission</div>
+                    <div class="text-xl font-hero text-dturq">FILIPINO 1</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
+            
+            <!-- Sidebar -->
+            <aside class="w-full lg:w-80 flex flex-col gap-6">
+                
+                <section class="comic-panel p-6 bg-white rotate-1">
+                    <h3 class="font-comic-hero text-2xl mb-6 border-b-4 border-dotted border-comic-black pb-2 text-dturq">
+                        <i class="fa-solid fa-bolt mr-2"></i>MGA MISYON
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-xs font-black text-gray-400 uppercase tracking-widest block mb-2">Uri: Gawaing Pasulat</span>
+                            <button onclick="playAction('gp1', 'GAWAING PASULAT 1', 'https://drive.google.com/file/d/1Wl9UG9-C-b357NDw_wqYHrUCDYfpUxmu/preview')" 
+                                id="btn-gp1" class="action-button w-full bg-dturq text-white p-4 rounded-lg flex items-center gap-4 group">
+                                <span class="bg-white text-dturq w-10 h-10 rounded flex items-center justify-center font-hero border-2 border-comic-black">01</span>
+                                <span class="font-hero text-lg tracking-wider">GAWAING PASULAT 1</span>
+                                <div class="bubble-tip font-hero">CLICK!</div>
+                            </button>
+                        </div>
+
+                        <div>
+                            <button onclick="playAction('gp2', 'GAWAING PASULAT 2', 'https://drive.google.com/file/d/1gtP-Fql4pxsQL15HrJ0aYu8fLhHjo3h7/preview')" 
+                                id="btn-gp2" class="action-button w-full bg-dturq text-white p-4 rounded-lg flex items-center gap-4 group">
+                                <span class="bg-white text-dturq w-10 h-10 rounded flex items-center justify-center font-hero border-2 border-comic-black">02</span>
+                                <span class="font-hero text-lg tracking-wider">GAWAING PASULAT 2</span>
+                                <div class="bubble-tip font-hero">READ!</div>
+                            </button>
+                        </div>
+
+                        <div class="pt-4 border-t-4 border-dotted border-comic-black">
+                            <span class="text-xs font-black text-comic-red uppercase tracking-widest block mb-2">Boss Level: Final Challenge</span>
+                            <button onclick="playAction('pangwakas', 'PANGWAKAS NA PAGSUSULIT', 'https://drive.google.com/file/d/1lpjC9dlclH4GHJ_DXEk1HBV7xuounrqJ/preview')" 
+                                id="btn-pangwakas" class="action-button w-full bg-comic-red text-white p-4 rounded-lg flex items-center gap-4">
+                                <span class="bg-white text-comic-red w-10 h-10 rounded flex items-center justify-center font-hero border-2 border-comic-black"><i class="fa-solid fa-fire"></i></span>
+                                <span class="font-hero text-lg tracking-wider uppercase">PANGWAKAS NA PAGSUSULIT</span>
+                                <div class="bubble-tip font-hero">BOSS!</div>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="comic-panel p-4 bg-comic-black text-white text-sm italic transform -rotate-1">
+                    "Galingan mo, Superhero! Ang Pagsusulit ang iyong huling pagsubok."
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 w-full">
+                
+                <!-- Idle State -->
+                <div id="idle-state" class="comic-panel h-[600px] flex flex-col items-center justify-center bg-white paper-texture overflow-hidden halftone">
+                    <div class="relative">
+                        <i class="fa-solid fa-shield-halved text-[150px] text-dturq-light opacity-30"></i>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="font-comic-hero text-4xl text-dturq-dark animate-pulse">PUMILI NG GAWAIN</span>
+                        </div>
+                    </div>
+                    <p class="mt-8 font-hero text-xl text-gray-400">READY NA BA ANG IYONG SUPER POWERS?</p>
+                </div>
+
+                <!-- Active Document Panel -->
+                <div id="active-panel" class="hidden flex flex-col h-[85vh] comic-panel overflow-hidden">
+                    
+                    <div class="bg-comic-black text-white p-4 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-comic-yellow rounded-full flex items-center justify-center text-comic-black">
+                                <i class="fa-solid fa-bolt text-sm"></i>
+                            </div>
+                            <h2 id="doc-title" class="font-hero text-2xl tracking-widest text-comic-yellow">PANGWAKAS NA PAGSUSULIT</h2>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="refreshDoc()" class="p-2 hover:text-comic-yellow transition-colors"><i class="fa-solid fa-rotate"></i></button>
+                            <a id="ext-link" href="#" target="_blank" class="bg-white text-comic-black px-4 py-1 font-hero text-sm border-2 border-white hover:bg-transparent hover:text-white transition-all">BUKSAN SA LABAS!</a>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 bg-gray-200 relative">
+                        <div id="loader" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-white">
+                            <div class="w-16 h-16 border-8 border-dturq border-t-comic-red rounded-full animate-spin mb-4"></div>
+                            <span class="font-hero text-2xl tracking-widest">LOADING MISSION...</span>
+                        </div>
+                        <iframe id="doc-iframe" src="" class="w-full h-full relative z-10" frameborder="0"></iframe>
+                    </div>
+
+                    <div class="bg-white p-3 border-t-4 border-comic-black flex justify-between items-center">
+                        <span class="font-bold text-xs uppercase opacity-50 tracking-tighter"><i class="fa-solid fa-shield mr-2"></i>Mission Control: Viewing Document</span>
+                        <div class="flex gap-2">
+                            <i class="fa-solid fa-star text-comic-yellow"></i>
+                            <i class="fa-solid fa-star text-comic-yellow"></i>
+                            <i class="fa-solid fa-star text-comic-yellow"></i>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function playAction(id, title, url) {
+            document.querySelectorAll('.action-button').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + id).classList.add('active');
+
+            // Specialized effect for the Final Exam
+            if (id === 'pangwakas') {
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.7 },
+                    colors: ['#FF5757', '#FFDE59', '#1A1A1A']
+                });
+            }
+
+            document.getElementById('idle-state').classList.add('hidden');
+            document.getElementById('active-panel').classList.remove('hidden');
+            
+            const loader = document.getElementById('loader');
+            loader.style.display = 'flex';
+
+            document.getElementById('doc-title').innerText = title;
+            document.getElementById('ext-link').href = url;
+            const iframe = document.getElementById('doc-iframe');
+            iframe.src = url;
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('active-panel').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            iframe.onload = () => {
+                setTimeout(() => { loader.style.display = 'none'; }, 500);
+            };
+        }
+
+        function refreshDoc() {
+            const iframe = document.getElementById('doc-iframe');
+            const loader = document.getElementById('loader');
+            if (iframe.src) {
+                loader.style.display = 'flex';
+                iframe.src = iframe.src;
+            }
+        }
+    </script>
+</body>
+</html>
